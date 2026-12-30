@@ -1,40 +1,47 @@
-## Data Collection and Usage
-Your tags, scans and recordings stay on your iPhone, unless you set up a web address to send scans to. Labelo has no account and no server. The app shows one advertisement from Google AdMob at the end of the My tags list, and Google receives some data to show it, as described under Third-Party Services.
+# Privacy policy
 
-NFC functionality: The app uses CoreNFC to read and write NFC tags. The tags you write or choose to keep, and the times you scanned them, are saved on your iPhone only. So is a list of your last 100 scans, which you can clear at any time. The words are also written on the tag itself, where anyone with an NFC phone can read them.
+Effective from: December 30, 2026. This policy covers the Labelo app for iPhone and this website. Both are made by Supersonic Byte, Sarajevo, Bosnia and Herzegovina. Questions: [mirza@supersonicbyte.com](mailto:mirza@supersonicbyte.com).
 
-Voice recordings: If you choose to record a tag in your own voice, the app uses the microphone while you record. Recordings are saved on your iPhone only and are deleted when you remove the tag from Labelo.
-Contacts: Labelo adds a contact to your iPhone only when you ask it to. It does not read the contacts you already have.
-Calendar: Labelo adds an event from a tag only when you ask it to. It cannot read your calendar.
-Tag passwords: If you put a password on a tag, or lock a note with one, Labelo does not keep it. When Labelo makes keys for an NTAG 424 DNA tag, it keeps them in your iPhone's keychain, because the tag can't be changed without them.
+## In short
 
-Camera: The camera is used only while you scan a code, a document, an object or a room. What you scan stays on your iPhone unless you share it.
+Labelo has no account and we run no server for it. Your tags, scans and recordings stay on your iPhone. Google receives some data to show one ad.
 
-Passports and ID cards: What Labelo reads from the chip is shown on the screen only. It is not saved and not sent anywhere. The same is true for travel cards.
+## What stays on your iPhone
 
-Looking things up: When you ask Labelo to look up a product barcode, its number is sent to Open Food Facts, together with the name and version of the app. When you scan an Amiibo figure, the figure's model number is sent to AmiiboAPI to get its name. As with any website, they also receive your IP address.
+- **Tags and scans:** the tags you save, when you scanned them, and a list of your last 100 scans. You can clear the list at any time. What you write on a tag can be read by anyone with an NFC phone.
+- **Voice recordings:** the microphone is used only while you record. A recording is deleted when you remove its tag from Labelo.
+- **Passports, ID cards and travel cards:** shown on the screen only. They are not saved or sent.
+- **Camera:** used only while you scan a code, document, object or room. What you scan stays on your iPhone unless you share it.
+- **Contacts and calendar:** Labelo adds a contact or an event only when you ask. It doesn't read the ones you have.
+- **Passwords and keys:** Labelo doesn't keep tag passwords. Keys it makes for NTAG 424 DNA tags are kept in your iPhone's keychain.
+- **Alarm:** its time, and which tag stops it.
 
-After every scan: If you enter a web address there, Labelo sends the time, the words, the link and its own number for the tag to it on each scan, with the password you gave for it. If you choose a shortcut, it receives the words or the link. Nothing is sent until you set this up, and you can remove it at any time.
+## What leaves your iPhone
 
-Buying tags: Labelo has links to its own web page about NFC tags, which leads to Amazon. The page opens outside Labelo. As with any website, it receives your IP address. If you go on to Amazon, its own privacy policy applies, and Amazon can tell that you came from Labelo's page. Labelo may earn a commission when you buy. Labelo sends nothing about your tags.
+- **Ads:** Google AdMob shows one banner at the end of the My tags list. Google may receive your IP address and the rough location it shows, a device identifier, which ads you saw or tapped, how you use the app, and crash and performance data. Google uses it to show and measure ads and to improve its service. We ask for ads that are not personalised, and we don't ask to track you across other apps. Nothing on your tags is shared with Google. See [how Google uses this data](https://policies.google.com/technologies/partner-sites).
+- **Product lookups:** when you look up a barcode, its number and your IP address go to Open Food Facts.
+- **Amiibo:** when you scan a figure, its model number and your IP address go to AmiiboAPI.
+- **After every scan:** only if you set it up, Labelo sends the time, words, link and its own number for the tag to the web address you enter, with the password you gave for it. A shortcut you choose receives the words or the link.
+- **Buying tags:** the link opens this website, which leads to Amazon. Amazon can tell that you came from here, and we may earn a commission. Nothing about your tags is sent.
 
-Alarm: If you set an alarm, your iPhone keeps its time and Labelo remembers which tag stops it.
+## Backups
 
-Backups: If you save a backup, you choose where the file goes. It holds your tags, recordings and scan times, including any Wi-Fi passwords you put on a tag, and is not encrypted.
+You choose where a backup file goes. It holds your tags, recordings and scan times, including Wi-Fi passwords you put on a tag. It is not encrypted.
 
-## CoreNFC Framework
-The CoreNFC framework is a standard framework provided by Apple that allows iOS devices to read NFC tags. This functionality is limited to interacting with physical NFC tags and does not involve collecting any information beyond what is explicitly provided by the NFC tag itself.
+## How long data is kept
 
-## Third-Party Services
-Labelo uses Google AdMob to show one banner at the end of the My tags list. To show and measure ads, Google may receive your IP address, information about your device and app, and how you interact with the ad. Labelo asks Google for ads that are not personalised, and does not ask to track you across other apps and websites. Nothing on your tags is shared with Google. Where the law requires consent, you are asked first, and you can change your choice in Settings, under Ad privacy choices.
+Data on your iPhone stays until you delete it or remove Labelo. Google, Open Food Facts, AmiiboAPI and Amazon keep what they receive under their own policies.
 
-See how Google uses this data: https://policies.google.com/technologies/partner-sites
+## Your choices
 
-## Data Security
-Interactions with NFC tags are handled securely according to Apple's guidelines, and data from the tags is processed on your device, apart from the lookups and web address described above.
+- Where the law requires consent for ads, you are asked first. You can change your answer in Settings, under Ad privacy choices.
+- You can refuse the camera, microphone, contacts or calendar in iOS Settings. The rest of Labelo still works.
+- We hold no data about you from the app. For data held by Google, use [Google's ad settings](https://myadcenter.google.com).
 
-## Your Privacy Rights
-Your tags, scans and recordings are on your iPhone, where you can delete them at any time. For data Google receives through ads, use Google's privacy tools. You are in full control of any data shared through the app, such as manually entering data into the app from NFC tags.
+## This website
 
-## Changes to This Privacy Policy
-We may update this Privacy Policy from time to time. If we make any changes, we will update the "Effective Date" at the top of this policy. Any significant changes to the privacy practices will be communicated to you in the app. Please review this Privacy Policy periodically to stay informed about how we protect your privacy.
+The website is hosted by Cloudflare, which receives your IP address to deliver the pages. We set no cookies.
+
+## Changes
+
+If this policy changes, we put the new date at the top. If the change is important, we also tell you in the app.
