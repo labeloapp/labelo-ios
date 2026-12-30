@@ -37,7 +37,7 @@ swift_deps.from_package(
     resolved = "//:Package.resolved",
     swift = "//:Package.swift",
 )
-use_repo(swift_deps, "swift_deps_info", "swiftpkg_swift_composable_architecture")
+use_repo(swift_deps, "swift_deps_info", "swiftpkg_swift_composable_architecture", "swiftpkg_swift_package_manager_google_mobile_ads", "swiftpkg_swift_package_manager_google_user_messaging_platform")
 
 provisioning_profile_repository = use_extension("@build_bazel_rules_apple//apple:apple.bzl", "provisioning_profile_repository_extension")
 provisioning_profile_repository.setup(

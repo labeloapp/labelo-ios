@@ -1,11 +1,11 @@
 import ComposableArchitecture
-import SwiftData
+import Foundation
 
 @DependencyClient
 struct DatabaseClient {
     var getTags: @Sendable () async throws -> [Tag]
-    var save: @Sendable ( _ tag: Tag) async throws -> Void
-    var delete: @Sendable ( _ tag: Tag) async throws -> Void
+    var save: @Sendable (_ tag: Tag) async throws -> Void
+    var delete: @Sendable (_ tag: Tag) async throws -> Void
     var getHistory: @Sendable (_ for: Tag) async throws -> [HistoryEntry]
     var saveHistoryEntry: @Sendable (_ entry: HistoryEntry) async throws -> Void
 }

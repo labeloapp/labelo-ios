@@ -1,53 +1,71 @@
-import SwiftUI
 import ComposableArchitecture
-import StoreKit
+import SwiftUI
 
 struct SettingsView: View {
-    @Environment(\.requestReview) private var requestReview
+    @Environment(\.dismiss) private var dismiss
     @Bindable var store: StoreOf<SettingsFeature>
 
     var body: some View {
-        NavigationView {
+        NavigationStack {
             Form {
-                Section("Rate") {
-                    LabeledContent("Rate Labelo") {
-                        Button {
-                            requestReview()
-                        } label: {
-                            Image(systemName: "star.fill")
-                                .resizable()
-                                .frame(width: 20, height: 20)
-                        }
-                    }
-                }
                 Section {
-                    LabeledContent("Auto Speech") {
-                        Toggle("", isOn: $store.isAutoSpeechEnabled.sending(\.setIsAutoSpeechEnabled))
+                    Toggle("Read tags aloud", isOn: Binding(store.$isAutoSpeechEnabled))
+                    Picker("Speaking speed", selection: Binding(store.$speakingSpeed)) {
+                        ForEach(SpeakingSpeed.allCases, id: \.self) { Text($0.title) }
                     }
+                    Button("Hear a sample") { store.send(.sampleTapped) }
                 } header: {
-                    Text("App Settings")
+                    heading("Voice")
                 } footer: {
-                    Text("If auto speech is enabled the results of the tag you read will be spoken out loud automatically.")
+                    Text("With VoiceOver on, VoiceOver reads the tag and Labelo stays quiet, apart from your own recordings.")
+                        .font(.body)
+                        .foregroundStyle(Theme.ink)
                 }
 
                 Section {
-                    LabeledContent("Join our chat") {
-                        Button {
-                            store.send(.openURL(URL(string: "https://t.me/labeloapp")!))
-                        } label: {
-                            Image(systemName: "paperplane.fill")
-                                .resizable()
-                                .frame(width: 20, height: 20)
-                        }
+                    Toggle("Scan when Labelo opens", isOn: Binding(store.$scansOnOpen))
+                } header: {
+                    heading("Scanning")
+                }
+
+                Section {
+                    NavigationLink("After every scan") { AfterScanView() }
+                    NavigationLink("Back up or restore tags") {
+                        BackupView(store: store.scope(state: \.backup, action: \.backup))
                     }
                 } header: {
-                    Text("Support")
-                } footer: {
-                    Text("Join our telegram chat to report bugs, give feedback or suggest improvements.")
+                    heading("Your tags")
+                }
+
+                Section {
+                    NavigationLink("Getting started") { HelpText() }
+                    Button("See the introduction again") { store.send(.introductionTapped) }
+                    Button("Ask a question or report a problem") {
+                        store.send(.openURL(URL(string: "https://t.me/labeloapp")!))
+                    }
+                    .accessibilityHint("Opens the Labelo chat in Telegram.")
+                    // The system question may not show, so a button opens the page itself.
+                    Button("Rate Labelo") { store.send(.openURL(ReviewMoment.page)) }
+                        .accessibilityHint("Opens the App Store.")
+                    if store.canChangeAdChoices {
+                        Button("Ad privacy choices") { store.send(.adChoicesTapped) }
+                    }
+                } header: {
+                    heading("Help")
                 }
             }
+            .font(.title3)
+            .toggleStyle(.wholeRow)
+            .tint(Theme.action)
             .navigationTitle("Settings")
+            .toolbar { Button("Done") { dismiss() } }
+            .onAppear { store.send(.onAppear) }
         }
-        .navigationViewStyle(.stack)
+    }
+
+    private func heading(_ title: LocalizedStringKey) -> some View {
+        Text(title)
+            .font(.headline)
+            .foregroundStyle(Theme.ink)
     }
 }

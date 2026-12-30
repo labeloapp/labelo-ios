@@ -6,7 +6,7 @@ typealias HistoryEntryDTO = SchemaV1.HistoryEntryDTO
 
 enum SchemaV1: VersionedSchema {
     static var versionIdentifier: Schema.Version = .init(1, 0, 0)
-    static var models: [any PersistentModel.Type] = [TagDTO.self]
+    static var models: [any PersistentModel.Type] = [TagDTO.self, HistoryEntryDTO.self]
 
     enum PayloadDTO: Codable {
         case text(String)
@@ -41,21 +41,18 @@ enum SchemaV1: VersionedSchema {
         @Attribute(.unique) var id: UUID
         var name: String
         var payload: PayloadDTO
-
-        init(id: UUID = UUID(), name: String, payload: SchemaV1.PayloadDTO) {
-            self.id = id
-            self.name = name
-            self.payload = payload
-        }
+        /// Added in 1.1. Optional, so stores made by 1.0 open without a migration plan.
+        var useBy: String?
 
         init(from model: Tag) {
             self.id = model.id
             self.name = model.name
             self.payload = SchemaV1.PayloadDTO.from(model: model.payload)
+            self.useBy = model.useBy?.iso
         }
 
         var toModel: Tag {
-            Tag(id: id, name: name, payload: payload.toModel)
+            Tag(id: id, name: name, payload: payload.toModel, useBy: useBy.flatMap(CalendarDay.init(iso:)))
         }
     }
 
@@ -70,12 +67,6 @@ enum SchemaV1: VersionedSchema {
             self.id = id
             self.tag = tag
             self.readAt = readAt
-        }
-
-        init(from model: HistoryEntry) {
-            self.id = model.id
-            self.tag = SchemaV1.TagDTO(from: model.tag)
-            self.readAt = model.readAt
         }
 
         var toModel: HistoryEntry {

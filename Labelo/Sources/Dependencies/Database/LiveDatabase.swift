@@ -1,76 +1,81 @@
+import ComposableArchitecture
 import Foundation
 import SwiftData
-import ComposableArchitecture
 
 actor Database {
     private let container: ModelContainer
     private let context: ModelContext
 
-    enum Error: Swift.Error {
-        case failedToSave
+    /// Pass a URL to open a store somewhere other than the app's own location.
+    init(url: URL? = nil) throws {
+        let configuration = url.map { ModelConfiguration(url: $0) } ?? ModelConfiguration(isStoredInMemoryOnly: false)
+        container = try ModelContainer(for: TagDTO.self, HistoryEntryDTO.self, configurations: configuration)
+        context = ModelContext(container)
     }
 
-    init() {
-        do {
-            // Bad, but can't convert array to variadic args yet in Swift :(
-            self.container = try ModelContainer(
-                for: TagDTO.self, HistoryEntryDTO.self,
-                configurations: .init(
-                    isStoredInMemoryOnly: false
-                )
-            )
-            self.context = ModelContext(container)
-        } catch {
-            fatalError("Failed to create a model container!")
+    func getTags() throws -> [Tag] {
+        try context.fetch(FetchDescriptor<TagDTO>()).map(\.toModel)
+    }
+
+    /// Updates the label if it is already here, so its history stays attached.
+    func save(_ tag: Tag) throws {
+        if let existing = try find(tag.id) {
+            existing.name = tag.name
+            existing.payload = .from(model: tag.payload)
+            existing.useBy = tag.useBy?.iso
+        } else {
+            context.insert(TagDTO(from: tag))
         }
-    }
-
-    func getTags() async throws -> [Tag] {
-        let tags = try context.fetch(FetchDescriptor<TagDTO>())
-        return tags.map { $0.toModel }
-    }
-
-    func save(_ tag: Tag) async throws {
-        let dto = TagDTO(from: tag)
-        context.insert(dto)
         try context.save()
     }
 
-    func delete(_ tag: Tag) async throws {
-        let predicate = #Predicate<TagDTO> { $0.id == tag.id }
-        guard let tagToDelete = try context.fetch(FetchDescriptor<TagDTO>(predicate: predicate)).first else {
-            return
+    func delete(_ tag: Tag) throws {
+        guard let dto = try find(tag.id) else { return }
+        // The history goes first: an entry left pointing at a deleted label crashes when read.
+        for entry in try entries(for: tag.id) {
+            context.delete(entry)
         }
-        context.delete(tagToDelete)
+        context.delete(dto)
         try context.save()
     }
 
-    func getHistory(for tag: Tag) async throws -> [HistoryEntry] {
-        let sortDescriptior = SortDescriptor<HistoryEntryDTO>(\.readAt, order: .reverse)
-        let predicate = #Predicate<HistoryEntryDTO> {
-            $0.tag.id == tag.id
-        }
-        let history = try context.fetch(FetchDescriptor<HistoryEntryDTO>(predicate: predicate, sortBy: [sortDescriptior]))
-        return history.map { $0.toModel }
+    func getHistory(for tag: Tag) throws -> [HistoryEntry] {
+        try entries(for: tag.id).map(\.toModel)
     }
 
-    func save(_ entry: HistoryEntry) async throws {
-        let id = entry.tag.id
-        let predicate = #Predicate<TagDTO> { $0.id == id }
-        let tagDTO = try context.fetch(FetchDescriptor<TagDTO>(predicate: predicate))
-
-        let dto = HistoryEntryDTO(from: entry)
-        dto.tag = tagDTO.first!
-        context.insert(dto)
+    func save(_ entry: HistoryEntry) throws {
+        // A tag made on someone else's phone isn't stored here, so it has no history to add to.
+        guard let dto = try find(entry.tag.id) else { return }
+        context.insert(HistoryEntryDTO(id: entry.id, tag: dto, readAt: entry.readAt))
         try context.save()
+    }
+
+    private func find(_ id: UUID) throws -> TagDTO? {
+        try context.fetch(FetchDescriptor<TagDTO>(predicate: #Predicate { $0.id == id })).first
+    }
+
+    private func entries(for id: UUID) throws -> [HistoryEntryDTO] {
+        try context.fetch(FetchDescriptor<HistoryEntryDTO>(
+            predicate: #Predicate { $0.tag.id == id },
+            sortBy: [SortDescriptor(\.readAt, order: .reverse)]
+        ))
     }
 }
 
 extension DatabaseClient {
-    static var live: DatabaseClient  {
-        let database = Database()
+    static var live: DatabaseClient {
+        let database: Database
+        do {
+            database = try Database()
+        } catch {
+            fatalError("Failed to open the label store: \(error)")
+        }
 
-        return DatabaseClient {
+        return DatabaseClient(database)
+    }
+
+    init(_ database: Database) {
+        self.init {
             try await database.getTags()
         } save: { tag in
             try await database.save(tag)
@@ -83,4 +88,3 @@ extension DatabaseClient {
         }
     }
 }
-

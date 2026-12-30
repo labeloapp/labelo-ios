@@ -9,6 +9,8 @@ let package = Package(
         .iOS(.v17),
     ],
     dependencies: [
-        .package(url: "https://github.com/pointfreeco/swift-composable-architecture.git", from: "1.15.2"),
+        .package(url: "https://github.com/pointfreeco/swift-composable-architecture.git", from: "1.27.1"),
+        .package(url: "https://github.com/googleads/swift-package-manager-google-mobile-ads.git", from: "13.13.0"),
+        .package(url: "https://github.com/googleads/swift-package-manager-google-user-messaging-platform.git", from: "3.1.0"),
     ]
 )
