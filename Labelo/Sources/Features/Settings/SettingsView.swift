@@ -47,6 +47,8 @@ struct SettingsView: View {
                     // The system question may not show, so a button opens the page itself.
                     Button("Rate Labelo") { store.send(.openURL(ReviewMoment.page)) }
                         .accessibilityHint("Opens the App Store.")
+                    Button("Privacy policy") { store.send(.openURL(URL(string: "https://labelo.supersonicbyte.com/privacy")!)) }
+                        .accessibilityHint("Opens a web page outside Labelo.")
                     if store.canChangeAdChoices {
                         Button("Ad privacy choices") { store.send(.adChoicesTapped) }
                     }

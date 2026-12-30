@@ -22,7 +22,7 @@ settings:
     SWIFT_VERSION: "5.0"
     DEVELOPMENT_TEAM: RK3RLP5S33
     MARKETING_VERSION: "2.0"
-    CURRENT_PROJECT_VERSION: "4"
+    CURRENT_PROJECT_VERSION: "5"
 targets:
   Labelo:
     type: application
@@ -30,6 +30,7 @@ targets:
     sources:
       - Labelo/Sources
       - Labelo/Assets/Assets.xcassets
+      - Labelo/Assets/PrivacyInfo.xcprivacy
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.labelo.labelo

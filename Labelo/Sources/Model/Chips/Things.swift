@@ -7,7 +7,6 @@ struct Figure: Codable, Equatable, Hashable, Identifiable, Sendable {
     var name = "Unknown figure"
     var series = ""
     var game = ""
-    var image: URL?
 
     static func read(_ link: TagLink) async throws -> Figure {
         guard link.kind == .type2, let data = try? await link.send(Data([0x30, 0x15])), let id = data.at(0, 8),
@@ -20,13 +19,13 @@ struct Figure: Codable, Equatable, Hashable, Identifiable, Sendable {
     /// Looks the figure up by its number, which is all that is sent.
     func named(_ load: (URL) async throws -> Data) async -> Figure {
         struct Answer: Decodable {
-            struct Entry: Decodable { let name, amiiboSeries, gameSeries: String; let image: URL }
+            struct Entry: Decodable { let name, amiiboSeries, gameSeries: String }
             let amiibo: Entry
         }
         guard let url = URL(string: "https://amiiboapi.org/api/amiibo/?id=\(id.lowercased())"),
               let data = try? await load(url), let entry = try? JSONDecoder().decode(Answer.self, from: data).amiibo else { return self }
         var known = self
-        (known.name, known.series, known.game, known.image) = (entry.name, entry.amiiboSeries, entry.gameSeries, entry.image)
+        (known.name, known.series, known.game) = (entry.name, entry.amiiboSeries, entry.gameSeries)
         return known
     }
 }

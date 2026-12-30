@@ -46,7 +46,14 @@ struct CodeScannerView: View {
     private func card(_ code: ScannedCode) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             Text(code.action?.summary ?? code.text).font(.title2.weight(.bold)).textSelection(.enabled).fixedSize(horizontal: false, vertical: true)
-            if let product = code.product, let name = products[product] { Text(name).font(.title3) }
+            if let product = code.product, let name = products[product] {
+                Text(name).font(.title3)
+                Link("Product data from Open Food Facts", destination: ProductLookup.page(for: product))
+                    .font(.body)
+                    .underline()
+                    .foregroundStyle(Theme.action)
+                    .frame(minHeight: 44)
+            }
             if let action = code.action {
                 Button(action.buttonTitle, systemImage: action.symbol) { Task { note = await ActionRunner()(action) } }.buttonStyle(.big(.filled))
             }
@@ -96,17 +103,10 @@ struct CodeScannerView: View {
 
     private func lookUp(_ product: String) {
         run {
-            struct Answer: Decodable {
-                struct Product: Decodable { var product_name: String?, brands: String?, quantity: String? }
-                var product: Product?
-            }
-            let url = URL(string: "https://world.openfoodfacts.org/api/v2/product/\(product).json?fields=product_name,brands,quantity")!
-            guard let (data, _) = try? await URLSession.shared.data(from: url) else {
+            guard let (data, _) = try? await URLSession.shared.data(for: ProductLookup.request(for: product)) else {
                 throw NFCProblem.other(title: "No connection", advice: "Looking up a product needs the internet.")
             }
-            let item = try? JSONDecoder().decode(Answer.self, from: data).product
-            let words = [item?.product_name, item?.brands, item?.quantity].compactMap { $0?.nonEmpty }.joined(separator: ", ")
-            guard !words.isEmpty else {
+            guard let words = ProductLookup.words(in: data) else {
                 throw NFCProblem.other(title: "That product isn’t listed", advice: "Open Food Facts mostly knows food and drinks.")
             }
             products[product] = words

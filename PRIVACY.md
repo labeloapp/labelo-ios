@@ -12,7 +12,7 @@ Camera: The camera is used only while you scan a code, a document, an object or 
 
 Passports and ID cards: What Labelo reads from the chip is shown on the screen only. It is not saved and not sent anywhere. The same is true for travel cards.
 
-Looking things up: When you ask Labelo to look up a product barcode, its number is sent to Open Food Facts. When you scan an Amiibo figure, the figure's model number is sent to AmiiboAPI to get its name and picture. As with any website, they also receive your IP address.
+Looking things up: When you ask Labelo to look up a product barcode, its number is sent to Open Food Facts, together with the name and version of the app. When you scan an Amiibo figure, the figure's model number is sent to AmiiboAPI to get its name. As with any website, they also receive your IP address.
 
 After every scan: If you enter a web address there, Labelo sends the time, the words, the link and its own number for the tag to it on each scan, with the password you gave for it. If you choose a shortcut, it receives the words or the link. Nothing is sent until you set this up, and you can remove it at any time.
 

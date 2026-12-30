@@ -64,6 +64,7 @@ ios_application(
     resources = glob(
         [
             "Assets/Assets.xcassets/**",
+            "Assets/PrivacyInfo.xcprivacy",
         ],
         exclude = ["Assets/Assets.xcassets/AppIcon.appiconset/**"],
     ),
@@ -103,7 +104,7 @@ swift_library(
 # Version
 apple_bundle_version(
     name = "release_version",
-    build_version = "4",
+    build_version = "5",
     short_version_string = "2.0",
 )
 
@@ -124,6 +125,7 @@ ios_application(
     resources = glob(
         [
             "Assets/Assets.xcassets/**",
+            "Assets/PrivacyInfo.xcprivacy",
         ],
         exclude = ["Assets/Assets.xcassets/AppIcon.appiconset/**"],
     ),

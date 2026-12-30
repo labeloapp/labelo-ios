@@ -181,6 +181,15 @@ struct ReviewMomentTests {
     }
 
     @Test
+    func productLookupSaysWhoIsAsking() {
+        let request = ProductLookup.request(for: "3017620422003")
+        #expect(request.url?.path() == "/api/v2/product/3017620422003.json")
+        #expect(request.value(forHTTPHeaderField: "User-Agent")?.hasPrefix("Labelo/") == true)
+        #expect(ProductLookup.words(in: Data(#"{"product":{"product_name":"Nutella","brands":"","quantity":"400 g"}}"#.utf8)) == "Nutella, 400 g")
+        #expect(ProductLookup.words(in: Data(#"{"status":0}"#.utf8)) == nil)
+    }
+
+    @Test
     func tagsAreOfferedOnlyWhenAnotherTagHelps() {
         let helps: [NFCProblem] = [.tagNotSupported, .readOnly, .tooLong(needed: 200, capacity: 137), .settingsLocked]
         let doesNot: [NFCProblem] = [.cancelled, .timedOut, .movedAway, .occupied("Tea"), .writeNotConfirmed, .wrongPassword, .notSupportedOnDevice]

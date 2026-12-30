@@ -66,9 +66,8 @@ struct FigureView: View {
     @Dependency(\.nfcSession) private var nfc
 
     var body: some View {
-        ToolPage(title: "Amiibo", purpose: "Finds out which figure or card it is. The name and picture come from AmiiboAPI, a list kept by fans. Only the figure’s number is sent.", run: run) {
+        ToolPage(title: "Amiibo", purpose: "Finds out which figure or card it is. The name comes from AmiiboAPI, a list kept by fans. Only the figure’s number is sent.", run: run) {
             if let figure {
-                portrait(figure, height: 220)
                 Text(figure.name).font(.largeTitle.weight(.heavy))
                 if !figure.series.isEmpty { Fact("Series", figure.series) }
                 if !figure.game.isEmpty { Fact("Game", figure.game) }
@@ -91,7 +90,6 @@ struct FigureView: View {
                 Text("My collection").font(.title2.weight(.bold)).accessibilityAddTraits(.isHeader)
                 ForEach(collection) { figure in
                     HStack(spacing: 16) {
-                        portrait(figure, height: 64).frame(width: 64)
                         VStack(alignment: .leading) {
                             Text(figure.name).font(.title3.weight(.semibold))
                             Text(figure.series).font(.body)
@@ -106,13 +104,6 @@ struct FigureView: View {
                 }
             }
         }
-    }
-
-    private func portrait(_ figure: Figure, height: CGFloat) -> some View {
-        AsyncImage(url: figure.image) { $0.resizable().scaledToFit() } placeholder: { Color.clear }
-            .frame(height: height)
-            .frame(maxWidth: .infinity)
-            .accessibilityHidden(true)
     }
 }
 
